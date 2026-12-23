@@ -5,7 +5,7 @@ import sqlite3
 
 from fastapi import APIRouter, HTTPException, Request
 
-from ..database import create, db, lock, session, user
+from ..database import create, credentials, session, user
 from ..mcp.tools import run
 from ..schemas import Login, Signup
 
@@ -28,17 +28,14 @@ def signup(body: Signup):
             salt,
             derive(body.password, salt),
         )
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, FileExistsError):
         raise HTTPException(409, "Email already registered")
     return session(uid)
 
 
 @router.post("/login")
 def login(body: Login):
-    with lock:
-        row = db.execute(
-            "SELECT * FROM users WHERE email=?", (body.email.lower(),)
-        ).fetchone()
+    row = credentials(body.email.lower())
     key = derive(body.password, row["salt"] if row else secrets.token_hex(32))
     if not row or not hmac.compare_digest(row["password"], key):
         raise HTTPException(401, "Invalid credentials")
@@ -46,7 +43,7 @@ def login(body: Login):
 
 
 @router.get("/me")
-async def me(request: Request):
+def me(request: Request):
     with user(request.scope["uid"]) as u:
         return {
             "profile": u["profile"],

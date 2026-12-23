@@ -5,10 +5,11 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { base, api, session } from "./fixture.mjs";
 
 const p = { city: "Bengaluru", diet: "veg", allergens: [], budget: 500 };
-test("MCP stateless HTTP, user isolation and two approvals", async () => {
+test("MCP stateless HTTP, user isolation and two approvals", async (t) => {
   assert.equal((await fetch(base + "/mcp", { method: "POST" })).status, 401);
   let { token } = await api("eval/token", p);
   let client = new Client({ name: "smoke", version: "1" });
+  t.after(() => client.close());
   await client.connect(
     new StreamableHTTPClientTransport(new URL(base + "/mcp"), {
       requestInit: { headers: { Authorization: "Bearer " + token } },
@@ -44,10 +45,13 @@ test("MCP stateless HTTP, user isolation and two approvals", async () => {
     (await call("cancel_order")).structuredContent.status,
     "CANCELLED",
   );
-  await client.close();
 });
 test("signup login, edit, explicit yes", async () => {
-  let creds = { ...p, email: "me@example.com", password: "some password" };
+  let creds = {
+    ...p,
+    email: crypto.randomUUID() + "@example.com",
+    password: crypto.randomUUID(),
+  };
   let { token } = await api("signup", creds);
   await assert.rejects(api("login", { ...creds, password: "incorrect" }));
   let login = await api("login", creds);

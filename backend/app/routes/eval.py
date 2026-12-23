@@ -7,5 +7,5 @@ router = APIRouter()
 
 
 @router.post("/eval/token")
-async def token(body: Profile):
+def token(body: Profile):
     return session(create(body.model_dump(exclude_none=True)))

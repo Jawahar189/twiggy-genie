@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": "{frontend/src/**,data/twiggy_genie_v1/*.json,backend/app/**}"
+    }
+  }
+}

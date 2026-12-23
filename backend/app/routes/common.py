@@ -17,7 +17,7 @@ def endpoints(*names):
             response_model_exclude_none=True,
             description=tool.description,
         )
-        async def endpoint(request: Request, body: tool.inputs):
+        def endpoint(request: Request, body: tool.inputs):
             with user(request.scope["uid"]) as u:
                 return run(u, name, body.model_dump())
 

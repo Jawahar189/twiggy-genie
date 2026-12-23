@@ -1,0 +1,12 @@
+.venv
+.vercel
+.env*
+*.db*
+*.log
+**/__pycache__
+.ruff_cache
+data/**/*.csv
+node_modules
+tests
+evals
+.github

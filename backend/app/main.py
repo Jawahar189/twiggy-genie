@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import Headers
 from starlette.routing import Route
 
@@ -43,7 +44,9 @@ class Authentication:
                 "/api/signup",
                 "/api/eval/token",
             ):
-                uid = identify(headers.get("authorization", ""))
+                uid = await run_in_threadpool(
+                    identify, headers.get("authorization", "")
+                )
                 if not uid:
                     return await JSONResponse(
                         {"error": "Sign in required"},

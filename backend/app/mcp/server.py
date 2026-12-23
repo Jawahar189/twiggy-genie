@@ -1,6 +1,7 @@
 from mcp.server.lowlevel import Server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from mcp.types import Tool
+from starlette.concurrency import run_in_threadpool
 
 from ..database import user
 from .tools import TOOLS, run
@@ -24,6 +25,10 @@ async def list_tools():
 @server.call_tool()
 async def call_tool(name, arguments):
     uid = server.request_context.request.scope["uid"]
+    return await run_in_threadpool(execute, uid, name, arguments)
+
+
+def execute(uid, name, arguments):
     with user(uid) as state:
         return run(state, name, arguments)
 

@@ -1,5 +1,9 @@
 # Twiggy · Genie
 
+[Live Genie](https://twiggy-genie-rosy-zeta.vercel.app) · [API docs](https://twiggy-genie-rosy-zeta.vercel.app/docs)
+
+For remote MCP tests use `https://twiggy-genie-rosy-zeta.vercel.app/mcp` and create a bearer token on the same host via `POST /api/eval/token`. Use synthetic profiles and addresses for the public demo.
+
 A food-ordering demo for six Indian cities. FastAPI serves a web assistant, commerce API and authenticated Streamable HTTP MCP endpoint. SQLite keeps carts and simulated orders between restarts. The [exam dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip) supplies 120 restaurants, 3,000 dishes and 40 intents. JSON files are included.
 
 ## Run locally
@@ -38,13 +42,13 @@ The server refreshes the catalogue on startup without deleting users or orders. 
 In PowerShell, create a fresh test user.
 
 ```powershell
-$base = 'http://localhost:3000'
+$base = 'https://twiggy-genie-rosy-zeta.vercel.app'
 $profile = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 $token = (Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType application/json -Body $profile).token
 $token
 ```
 
-In MCP Inspector select **Streamable HTTP** with the proxy transport, enter `http://localhost:3000/mcp`, and set the Authorization header to `Bearer <token>`. Replace the host for a deployment. Tokens expire after 24 hours. Use the same token for every step. No SSE GET session is needed for this stateless MCP transport. `npm test` includes an official SDK client that connects over HTTP.
+In MCP Inspector select **Streamable HTTP** with the proxy transport, enter `https://twiggy-genie-rosy-zeta.vercel.app/mcp`, and set the Authorization header to `Bearer <token>`. For local testing, change both URLs to the same local host and port. Tokens expire after 24 hours. Use the same token for every step. No SSE GET session is needed for this stateless MCP transport. `npm test` includes an official SDK client that connects over HTTP.
 
 | Tool | Example arguments |
 | --- | --- |
@@ -85,6 +89,14 @@ The eval creates one fresh user per intent, sends the supplied text over HTTP an
 Cases 5, 15, 20, 29 and 34 failed. Pune had no paneer biryani for the office order. Delhi and Pune had no open chicken biryani match. Mumbai and Hyderabad lacked an available dessert under the cap. Genie asks for a different dish and these remain misses. Case 6 names a restaurant absent in the city, so a separate test checks that search omits injected descriptions. During review, quantity edits could exceed an earlier explicit cap. The edit path now checks the proposed total first and a regression test covers it.
 
 ## Deployment
+
+### Vercel
+
+The linked GitHub production branch is `main`. Vercel builds FastAPI from `app.py` and the root `requirements.txt`. Keep the root pins in sync with `backend/requirements.txt`. The frontend and catalogue ship in the same function. The deployed demo uses a **private** Vercel Blob store for account, session, cart and order state. Configure `BLOB_READ_WRITE_TOKEN` via the storage integration and `TWIGGY_STORE_ID` with the store ID. Keep both server-side. The public demo does not import local accounts.
+
+For a separate deployment, you can instead set `DATABASE_URL` to a PostgreSQL connection string and install the root requirements. PostgreSQL takes precedence. Switching stores does not migrate data. Use separate storage for previews. For isolated, disposable preview tests only, set `DB_PATH=:memory:` in the preview environment. Such previews can lose data between requests.
+
+### Local Docker
 
 ```sh
 docker compose up --build

@@ -6,12 +6,12 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage();
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(20000);
   page.on("pageerror", (e) => console.error(e));
   await page.goto(base);
   for (let [key, value] of Object.entries({
-    email: "demo@example.com",
-    password: "test-password",
+    email: crypto.randomUUID() + "@example.com",
+    password: crypto.randomUUID(),
     address: "Central",
     budget: "1200",
   }))

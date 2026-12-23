@@ -10,6 +10,8 @@ REST client ── POST /api/:tool ────────────┘      
 
 ## Trust boundaries
 
+Production runs on Vercel. The catalogue is loaded from bundled JSON into in-memory SQLite. Durable data lives in private Vercel Blob documents. Account records use a hashed email key or a random evaluation ID. Session documents use a token digest. Reads bypass the CDN cache. Each changed user document is written with the ETag read at the beginning of the operation. A concurrent change rejects the stale write and the caller must review the cart again. The optional PostgreSQL adapter uses a transaction with SELECT FOR UPDATE instead. The SQLite persistence description below applies to local runs.
+
 FastAPI resolves the bearer token to a user before any commerce operation. The evaluation endpoint creates a new identity every time. Login uses salted scrypt and timing-safe comparison. Session tokens contain 32 random bytes and only their SHA-256 digests are stored. The UI keeps a token in session storage. Sign-out clears session storage for that tab. Tokens expire in 24 hours.
 
 SQLite stores the seeded catalogue, users, login data and sessions. The server indexes restaurants and dishes in memory after seeding. Each user owns a JSON document containing their profile, cart, pending preview, conversational filters and order snapshots. Each tool call or chat turn runs inside a SQLite BEGIN IMMEDIATE transaction. A process lock protects the shared connection. Errors roll back the operation. Streaming begins after commit so a slow browser does not hold a database lock. Run one replica with a persistent volume. For scale, move orders and line items into indexed tables.
