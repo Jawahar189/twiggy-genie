@@ -1,11 +1,13 @@
-"""Check runtime imports without opening the user's database."""
+"""Check the pinned Python dependencies before launching the Windows menu."""
 
-import os
-
-os.environ["DB_PATH"] = ":memory:"
-from backend.app.database import seed
-from backend.app.main import app
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 
 if __name__ == "__main__":
-    seed()
-    assert app.title == "Twiggy"
+    for pin in Path("backend/requirements.txt").read_text().splitlines():
+        name, expected = pin.split("==")
+        try:
+            if version(name) != expected:
+                raise SystemExit(1)
+        except PackageNotFoundError:
+            raise SystemExit(1) from None

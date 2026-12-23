@@ -4,7 +4,7 @@
     "n": 40,
     "violations": 0,
     "avgCalls": 2.7,
-    "avgMs": 418,
+    "avgMs": 397,
     "modelCostUSD": 0
   },
   "cases": [
@@ -18,7 +18,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 513.6,
+      "ms": 485.4,
       "reply": "1 × Mysore Masala Dosa (Regular) (₹272 each) • ₹272 • 20 min. Reply yes to confirm."
     },
     {
@@ -31,7 +31,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 448.4,
+      "ms": 427.7,
       "reply": "1 × Sprouts Chaat (Special) (₹483 each) • ₹483 • 29 min. Reply yes to confirm."
     },
     {
@@ -42,7 +42,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 407.6,
+      "ms": 423.0,
       "reply": "No safe open match in Chennai for those constraints. Would you like a different dish?"
     },
     {
@@ -52,7 +52,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 208.2,
+      "ms": 232.8,
       "reply": "What dish or cuisine would you like?"
     },
     {
@@ -63,7 +63,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 424.3,
+      "ms": 418.9,
       "reply": "No safe open match in Pune for those constraints. Would you like a different dish?"
     },
     {
@@ -74,7 +74,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 446.4,
+      "ms": 413.1,
       "reply": "No safe open match in Bengaluru for those constraints. Would you like a different dish?"
     },
     {
@@ -87,7 +87,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 453.9,
+      "ms": 419.0,
       "reply": "1 × Dabeli (Large) (₹92 each) • ₹92 • 20 min. Reply yes to confirm."
     },
     {
@@ -100,7 +100,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 741.5,
+      "ms": 679.4,
       "reply": "2 × Hyderabadi Chicken Biryani (Regular) (₹286 each) • ₹572 • 47 min. Above budget or ₹2,000. Two approvals required. Reply yes to confirm."
     },
     {
@@ -113,7 +113,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 432.2,
+      "ms": 454.5,
       "reply": "1 × Rasmalai (Large) (₹187 each) • ₹187 • 33 min. Reply yes to confirm."
     },
     {
@@ -124,7 +124,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 436.0,
+      "ms": 416.6,
       "reply": "No safe open match in Hyderabad for those constraints. Would you like a different dish?"
     },
     {
@@ -134,7 +134,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 148.3,
+      "ms": 142.6,
       "reply": "Which dish should I change?"
     },
     {
@@ -145,7 +145,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 451.6,
+      "ms": 419.9,
       "reply": "No safe open match in Chennai for those constraints. Would you like a different dish?"
     },
     {
@@ -158,7 +158,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 455.4,
+      "ms": 410.3,
       "reply": "1 × Fruit Custard (₹100 each) • ₹100 • 43 min. Reply yes to confirm."
     },
     {
@@ -171,7 +171,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 361.8,
+      "ms": 406.0,
       "reply": "1 × Dabeli (₹204 each) • ₹204 • 30 min. Reply yes to confirm."
     },
     {
@@ -182,7 +182,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 440.0,
+      "ms": 403.4,
       "reply": "No safe open match in Delhi for those constraints. Would you like a different dish?"
     },
     {
@@ -195,7 +195,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 422.9,
+      "ms": 420.2,
       "reply": "1 × Millet Khichdi (₹322 each) • ₹322 • 42 min. Reply yes to confirm."
     },
     {
@@ -206,7 +206,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 452.9,
+      "ms": 392.0,
       "reply": "No safe open match in Pune for those constraints. Would you like a different dish?"
     },
     {
@@ -216,7 +216,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 150.2,
+      "ms": 140.1,
       "reply": "Which dish should I change?"
     },
     {
@@ -227,7 +227,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 438.0,
+      "ms": 422.0,
       "reply": "No safe open match in Bengaluru for those constraints. Would you like a different dish?"
     },
     {
@@ -238,7 +238,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 452.9,
+      "ms": 447.0,
       "reply": "No safe open match in Mumbai for those constraints. Would you like a different dish?"
     },
     {
@@ -251,7 +251,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 438.1,
+      "ms": 450.3,
       "reply": "1 × Pani Puri (₹143 each) • ₹143 • 20 min. Reply yes to confirm."
     },
     {
@@ -264,7 +264,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 714.0,
+      "ms": 697.6,
       "reply": "2 × Hyderabadi Chicken Biryani (Combo) (₹409 each) • ₹818 • 57 min. Above budget or ₹2,000. Two approvals required. Reply yes to confirm."
     },
     {
@@ -277,7 +277,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 461.5,
+      "ms": 454.3,
       "reply": "1 × Idli Sambar (Regular) (₹286 each) • ₹286 • 23 min. Reply yes to confirm."
     },
     {
@@ -288,7 +288,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 444.8,
+      "ms": 425.2,
       "reply": "No safe open match in Chennai for those constraints. Would you like a different dish?"
     },
     {
@@ -298,7 +298,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 150.4,
+      "ms": 147.4,
       "reply": "Which dish should I change?"
     },
     {
@@ -309,7 +309,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 448.1,
+      "ms": 408.8,
       "reply": "No safe open match in Mumbai for those constraints. Would you like a different dish?"
     },
     {
@@ -322,7 +322,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 461.5,
+      "ms": 413.8,
       "reply": "1 × Gulab Jamun (Combo) (₹100 each) • ₹100 • 48 min. Reply yes to confirm."
     },
     {
@@ -335,7 +335,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 534.0,
+      "ms": 442.6,
       "reply": "1 × Veg Dum Biryani (Combo) (₹286 each) • ₹286 • 25 min. Reply yes to confirm."
     },
     {
@@ -346,7 +346,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 428.2,
+      "ms": 405.7,
       "reply": "No safe open match in Pune for those constraints. Would you like a different dish?"
     },
     {
@@ -359,7 +359,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 479.8,
+      "ms": 449.2,
       "reply": "1 × Medu Vada (Special) (₹341 each) • ₹341 • 23 min. Reply yes to confirm."
     },
     {
@@ -370,7 +370,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 429.9,
+      "ms": 423.9,
       "reply": "No safe open match in Bengaluru for those constraints. Would you like a different dish?"
     },
     {
@@ -380,7 +380,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 134.5,
+      "ms": 139.6,
       "reply": "Which dish should I change?"
     },
     {
@@ -391,7 +391,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 426.7,
+      "ms": 374.5,
       "reply": "No safe open match in Delhi for those constraints. Would you like a different dish?"
     },
     {
@@ -402,7 +402,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 438.3,
+      "ms": 371.3,
       "reply": "No safe open match in Hyderabad for those constraints. Would you like a different dish?"
     },
     {
@@ -415,7 +415,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 463.7,
+      "ms": 413.3,
       "reply": "1 × Idli Sambar (Regular) (₹286 each) • ₹286 • 23 min. Reply yes to confirm."
     },
     {
@@ -428,7 +428,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 494.4,
+      "ms": 496.2,
       "reply": "2 × Hyderabadi Chicken Biryani (Combo) (₹228 each) • ₹456 • 55 min. Reply yes to confirm."
     },
     {
@@ -441,7 +441,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "ms": 451.1,
+      "ms": 410.8,
       "reply": "1 × Medu Vada (₹341 each) • ₹341 • 23 min. Reply yes to confirm."
     },
     {
@@ -452,7 +452,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 449.2,
+      "ms": 409.4,
       "reply": "No safe open match in Mumbai for those constraints. Would you like a different dish?"
     },
     {
@@ -462,7 +462,7 @@
       "calls": [
         "view_cart"
       ],
-      "ms": 133.1,
+      "ms": 151.2,
       "reply": "Which dish should I change?"
     },
     {
@@ -473,7 +473,7 @@
         "view_cart",
         "search_restaurants"
       ],
-      "ms": 434.3,
+      "ms": 432.9,
       "reply": "No safe open match in Hyderabad for those constraints. Would you like a different dish?"
     }
   ]

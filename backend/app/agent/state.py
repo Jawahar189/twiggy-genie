@@ -1,6 +1,6 @@
 import re
 
-from ..services.commerce import dishes
+from ..services.commerce import dish_names
 from ..services.guardrails import normalize
 
 
@@ -46,8 +46,7 @@ def target(s):
         "south indian|north indian|chinese|dessert|healthy|street food|seafood", s
     )
     restaurant = re.search(r"from ([\w ]+ \d+)", s)
-    names = {d["name"].split(" (")[0].lower() for d in dishes.values()}
-    exact = max((name for name in names if name in s), key=len, default=None)
+    exact = max((name for name in dish_names if name in s), key=len, default=None)
     generic = re.search(
         r"\b(chicken biryani|paneer biryani|biryani|paneer|dosa|idli|chicken|pizza|rice|noodles|salad|prawn|mutton|burger|dal|fish|egg)\b",
         s,

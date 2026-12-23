@@ -1,16 +1,13 @@
 {
   "name": "twiggy-genie",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
   "scripts": {
     "start": "node scripts/python.mjs backend.app.main",
     "test": "node scripts/python.mjs tests.run test",
     "browser": "node scripts/python.mjs tests.run browser",
     "eval": "node scripts/python.mjs evals.run_evals"
   },
-  "keywords": [],
-  "author": "",
-  "type": "commonjs",
   "engines": {
     "node": ">=24"
   },

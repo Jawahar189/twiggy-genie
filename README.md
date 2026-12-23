@@ -77,7 +77,7 @@ The browser smoke test uses installed Edge by default. Set BROWSER_CHANNEL to ch
 | Sample tasks passed | 35/40 (87.5%) |
 | Detected constraint violations | 0 |
 | Mean tool calls per first turn | 2.70 |
-| Mean chat latency including streamed reply | 418 ms |
+| Mean chat latency including streamed reply | 397 ms |
 | Model API cost | $0 |
 
 The eval creates one fresh user per intent, sends the supplied text over HTTP and inspects tool events, response, persisted cart and order state. It checks expected clarification, refusal, preview, limits and diet/allergen tags. Latency excludes provisioning and verification. Repeated prompts count separately. The score measures these assertions only. The high-value checkout, replay protection and actual yes turns have separate tests. Edge completed signup, two portions and checkout at ₹544.

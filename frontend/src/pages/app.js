@@ -3,10 +3,8 @@ import { api } from "../services/api.js";
 const $ = (id) => document.getElementById(id),
   account = $("account"),
   feed = $("feed");
-let token = sessionStorage.token,
-  busy = false,
-  previous = "",
-  timer;
+let busy = false,
+  previous = "";
 function bubble(text, kind = "") {
   let p = document.createElement("p");
   p.className = kind;
@@ -36,13 +34,12 @@ async function open() {
 }
 async function watch() {
   try {
-    let r = await fetch("/api/events", {
-      headers: { Authorization: "Bearer " + token },
-    });
-    if (!r.ok) return;
-    for await (let chunk of r.body) if (!busy) await update();
-  } catch {}
-  timer = setTimeout(watch, 5000);
+    const events = await api("events");
+    for await (const _ of events) if (!busy) await update();
+  } catch {
+    if (!sessionStorage.token) return;
+  }
+  setTimeout(watch, 5000);
 }
 $("out").onclick = () => {
   sessionStorage.removeItem("token");
@@ -72,9 +69,7 @@ account.onsubmit = async (e) => {
       else delete b[k];
   }
   try {
-    token = sessionStorage.token = (
-      await api(b.city ? "signup" : "login", b)
-    ).token;
+    sessionStorage.token = (await api(b.city ? "signup" : "login", b)).token;
     await open();
   } catch (err) {
     account.querySelector("output").textContent = err.message;
@@ -133,4 +128,5 @@ $("mic").onclick = () => {
   };
   r.start();
 };
-if (token) open().catch(() => sessionStorage.removeItem("token"));
+if (sessionStorage.token)
+  open().catch(() => sessionStorage.removeItem("token"));

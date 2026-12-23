@@ -8,14 +8,19 @@ from .guardrails import normalize, safe
 restaurants = {}
 dishes = {}
 menus = {}
+dish_names = set()
 
 
 def load():
+    restaurants.clear()
+    dishes.clear()
+    dish_names.clear()
     restaurants.update(catalogue("restaurants"))
     dishes.update(catalogue("dishes"))
     menus.clear()
     for d in dishes.values():
         menus.setdefault(d["restaurant_id"], []).append(d)
+        dish_names.add(d["name"].split(" (")[0].lower())
 
 
 def travel(p, r):
@@ -29,6 +34,8 @@ def travel(p, r):
 def search(u, f):
     p = u["profile"]
     blocked = normalize(p["allergens"] + f.exclude_allergens)
+    cuisine = (f.cuisine or "").lower()
+    query = (f.query or "").lower()
     results = []
     matches = []
     for r in restaurants.values():
@@ -38,10 +45,7 @@ def search(u, f):
             or (f.restaurant_id and f.restaurant_id != r["id"])
         ):
             continue
-        if (
-            r["rating"] < f.min_rating
-            or (f.cuisine or "").lower() not in r["cuisine"].lower()
-        ):
+        if r["rating"] < f.min_rating or cuisine not in r["cuisine"].lower():
             continue
         minutes = travel(p, r)
         group = []
@@ -53,11 +57,11 @@ def search(u, f):
                 continue
             if not f.min_spice <= d["spice_level"] <= f.max_spice:
                 continue
-            if (f.query or "").lower() not in (d["name"] + " " + r["name"]).lower():
+            if query and query not in (d["name"] + " " + r["name"]).lower():
                 continue
             if f.veg and d["veg_type"] != "veg":
                 continue
-            if safe(d, p["diet"], blocked) and safe(d, f.diet or "nonveg", []):
+            if safe(d, p["diet"], blocked) and (not f.diet or safe(d, f.diet, [])):
                 group.append(dict(d, eta_minutes=eta))
         if group:
             results.append(

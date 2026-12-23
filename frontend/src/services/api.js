@@ -7,7 +7,9 @@ export async function api(url, body) {
     },
     body: JSON.stringify(body),
   });
+  if (r.status === 401) sessionStorage.removeItem("token");
   if (!r.ok) throw Error((await r.json()).error);
+  if (url === "events") return r.body;
   return url === "chat"
     ? r.body.pipeThrough(new TextDecoderStream())
     : r.json();

@@ -43,7 +43,7 @@ echo   3. Integration tests including MCP and auth
 echo   4. Evaluate all 40 sample requests
 echo   5. Browser checkout test
 echo   6. Create a test token for MCP Inspector
-echo   7. Reinstall dependencies from package-lock
+echo   7. Install Python and Node dependencies
 echo   0. Exit
 echo ==============================================
 choice /c 12345670 /n /m "Select an option: "
@@ -81,7 +81,7 @@ echo [1/3] Integration tests
 call npm.cmd test
 if errorlevel 1 set /a errors+=1 >nul
 echo [2/3] Sample intents
-call :runeval
+call npm.cmd run eval
 if errorlevel 1 set /a errors+=1 >nul
 echo [3/3] Browser checkout
 call :runbrowser
@@ -97,13 +97,8 @@ call npm.cmd test
 goto result
 
 :evaluate
-call :runeval
-goto result
-
-:runeval
-echo Previous local result: 35/40 tasks passed, 0 detected constraint violations.
 call npm.cmd run eval
-exit /b %errorlevel%
+goto result
 
 :browser
 call :runbrowser
