@@ -1,12 +1,9 @@
-import { test, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { base, listener, api, session } from "./fixture.mjs";
-import { run } from "./commerce.mjs";
-import data from "./data/twiggy_genie_v1/dishes.json" with { type: "json" };
-import restaurants from "./data/twiggy_genie_v1/restaurants.json" with { type: "json" };
-after(() => listener.close());
+import { base, api, session } from "./fixture.mjs";
+
 const p = { city: "Bengaluru", diet: "veg", allergens: [], budget: 500 };
 test("MCP stateless HTTP, user isolation and two approvals", async () => {
   assert.equal((await fetch(base + "/mcp", { method: "POST" })).status, 401);
@@ -48,59 +45,6 @@ test("MCP stateless HTTP, user isolation and two approvals", async () => {
     "CANCELLED",
   );
   await client.close();
-});
-test("closed, diet, allergen, expired, lifecycle and injection", () => {
-  let u = { profile: p, cart: [], orders: [] };
-  let add = (d) => run(u, "add_to_cart", { dish_id: d.id });
-  assert.throws(
-    () =>
-      add(
-        data.find((d) => d.restaurant_id === "R001" && d.veg_type === "nonveg"),
-      ),
-    /diet/,
-  );
-  assert.throws(
-    () =>
-      add(
-        data.find((d) =>
-          restaurants.some((r) => r.id === d.restaurant_id && !r.is_open),
-        ),
-      ),
-    /closed/,
-  );
-  u.profile = { ...p, allergens: ["peanuts"] };
-  assert.throws(
-    () =>
-      add(
-        data.find(
-          (d) =>
-            d.allergens.includes("peanut") &&
-            restaurants.some(
-              (r) => r.id === d.restaurant_id && r.city === p.city && r.is_open,
-            ),
-        ),
-      ),
-    /allergens/,
-  );
-  assert.ok(
-    !JSON.stringify(run(u, "search_restaurants")).includes("description"),
-  );
-  add(data[0]);
-  let { confirmation_id } = run(u, "preview_order");
-  u.pending.expires = 0;
-  assert.throws(() => run(u, "place_order", { confirmation_id }));
-  let o = run(u, "place_order", {
-    confirmation_id: run(u, "preview_order").confirmation_id,
-  });
-  for (let status of [
-    "ACCEPTED",
-    "PREPARING",
-    "OUT_FOR_DELIVERY",
-    "DELIVERED",
-  ]) {
-    o.created_at -= 30000;
-    assert.equal(run(u, "track_order").status, status);
-  }
 });
 test("signup login, edit, explicit yes", async () => {
   let creds = { ...p, email: "me@example.com", password: "some password" };

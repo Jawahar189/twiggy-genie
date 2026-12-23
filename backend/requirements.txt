@@ -1,0 +1,5 @@
+email-validator==2.4.0
+fastapi==0.168.4
+httpx==0.29.0
+mcp==1.30.0
+uvicorn==0.58.0

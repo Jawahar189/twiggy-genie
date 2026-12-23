@@ -3,3 +3,7 @@ node_modules
 *.db*
 .env*
 *.log
+.venv
+
+**/__pycache__
+.ruff_cache

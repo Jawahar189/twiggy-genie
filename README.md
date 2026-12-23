@@ -1,17 +1,37 @@
 # Twiggy · Genie
 
-A food-ordering demo for six Indian cities. Express serves a web assistant, commerce API and authenticated Streamable HTTP MCP endpoint. SQLite keeps carts and simulated orders between restarts. The [exam dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip) supplies 120 restaurants, 3,000 dishes and 40 intents. JSON files are included.
+A food-ordering demo for six Indian cities. FastAPI serves a web assistant, commerce API and authenticated Streamable HTTP MCP endpoint. SQLite keeps carts and simulated orders between restarts. The [exam dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip) supplies 120 restaurants, 3,000 dishes and 40 intents. JSON files are included.
 
 ## Run locally
 
-Use Node 24.13+ or 26 and npm. No API key needed.
+Use Python 3.12, Node 24.13+ or 26 and npm. No API key needed. On Windows, double-click **run.bat**. Option 1 starts the app, option 2 runs all checks, and option 6 creates an MCP test token. Use the URL printed by the launcher. It selects port 3001 when another app occupies 3000.
+
+For manual setup on macOS or Linux, run these commands from the repository root.
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
 npm ci
 npm start
 ```
 
 Open [Genie](http://localhost:3000). Create a Bengaluru vegetarian profile with peanut allergy and ₹500 budget. Try “something spicy under ₹300 in 30 minutes, no peanuts”, “less spicy”, “review cart”, then “yes”. Use “clear” before a different request. Try “my usual” after ordering. Speech input uses browser recognition where available, and speech output is optional. Limited Hinglish commands include “haan”, “nahi” and “teekha”.
+
+## Project layout
+
+| Directory | Purpose |
+| --- | --- |
+| backend/app | FastAPI entry point, database, models, schemas and routes |
+| backend/app/services | Commerce, diet and allergen checks, confirmation and lifecycle |
+| backend/app/mcp | Streamable HTTP server and shared typed tool registry |
+| backend/app/agent | Deterministic dialogue decisions, context and response text |
+| frontend/src | Browser pages, cart component, styles and API client |
+| data | Original JSON catalogue and sample intents |
+| scripts | Database seeding and runtime helpers |
+| evals | Python scorer and [per-case results](evals/results.json) |
+| tests | Python tests, TypeScript SDK client via JavaScript, and Playwright checkout |
+
+The server refreshes the catalogue on startup without deleting users or orders. To refresh manually, run `python -m scripts.seed_database` in the activated virtual environment. API documentation is available at **/docs**. The static frontend needs no build step.
 
 ## Connect an MCP client
 
@@ -46,18 +66,18 @@ The JSON API accepts the same payloads at `POST /api/<tool_name>`. Use `GET /api
 ```sh
 npm test
 npm run eval
-node browser.mjs
+npm run browser
 ```
 
 The browser smoke test uses installed Edge by default. Set BROWSER_CHANNEL to chrome for Chrome. Tests and evals start isolated servers with in-memory databases.
 
-| Local run on Node 26.15.1 | Result |
+| Local run on Python 3.12 and Node 26 | Result |
 | --- | ---: |
-| Integration tests | 4/4 |
+| Service and integration tests | 4/4 |
 | Sample tasks passed | 35/40 (87.5%) |
 | Detected constraint violations | 0 |
 | Mean tool calls per first turn | 2.70 |
-| Mean chat latency including streamed reply | 243 ms |
+| Mean chat latency including streamed reply | 418 ms |
 | Model API cost | $0 |
 
 The eval creates one fresh user per intent, sends the supplied text over HTTP and inspects tool events, response, persisted cart and order state. It checks expected clarification, refusal, preview, limits and diet/allergen tags. Latency excludes provisioning and verification. Repeated prompts count separately. The score measures these assertions only. The high-value checkout, replay protection and actual yes turns have separate tests. Edge completed signup, two portions and checkout at ₹544.
@@ -67,8 +87,7 @@ Cases 5, 15, 20, 29 and 34 failed. Pune had no paneer biryani for the office ord
 ## Deployment
 
 ```sh
-docker build -t twiggy .
-docker run --rm -p 3000:3000 -v twiggy-data:/storage twiggy
+docker compose up --build
 ```
 
-Use one persistent Node service with a writable volume at /storage. Set PORT and DB_PATH as needed. Terminate HTTPS at the host, preserve the Host header and disable response buffering for chat and events. This is an exam demo. Before broad public use, add rate limits, session revocation and cleanup for anonymous evaluation accounts. Orders are simulated. The planner is rule-based and can miss unfamiliar wording.
+Use one persistent Python service with a writable volume at /storage. Set PORT and DB_PATH as needed. Terminate HTTPS at the host, preserve the Host header and disable response buffering for chat and events. This is an exam demo. Before broad public use, add rate limits, session revocation and cleanup for anonymous evaluation accounts. Orders are simulated. The planner is rule-based and can miss unfamiliar wording.

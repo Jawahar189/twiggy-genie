@@ -1,7 +1,7 @@
-process.env.PORT = "0";
-process.env.DB_PATH = ":memory:";
-export const { listener } = await import("./server.mjs");
-export const base = "http://127.0.0.1:" + listener.address().port;
+export const base = process.env.TEST_BASE;
+if (!base)
+  throw Error("Use npm test or npm run browser from the repository root");
+
 export async function api(path, body, token) {
   let r = await fetch(base + "/api/" + path, {
     method: body ? "POST" : "GET",

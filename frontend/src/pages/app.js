@@ -1,3 +1,5 @@
+import { renderCart } from "../components/cart.js";
+import { api } from "../services/api.js";
 const $ = (id) => document.getElementById(id),
   account = $("account"),
   feed = $("feed");
@@ -5,20 +7,6 @@ let token = sessionStorage.token,
   busy = false,
   previous = "",
   timer;
-async function api(url, body) {
-  let r = await fetch("/api/" + url, {
-    method: body ? "POST" : "GET",
-    headers: {
-      Authorization: "Bearer " + token,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-  if (!r.ok) throw Error((await r.json()).error);
-  return url === "chat"
-    ? r.body.pipeThrough(new TextDecoderStream())
-    : r.json();
-}
 function bubble(text, kind = "") {
   let p = document.createElement("p");
   p.className = kind;
@@ -30,21 +18,7 @@ function bubble(text, kind = "") {
 async function update() {
   let { profile: p, cart: c, latest: o } = await api("me");
   $("who").textContent = p.city + " · " + p.diet + " · ₹" + p.budget;
-  $("lines").replaceChildren();
-  if (!c.items.length) $("lines").textContent = "Your cart is empty.";
-  for (let d of c.items) {
-    let row = document.createElement("p");
-    row.textContent =
-      d.quantity + " × " + d.name + " · ₹" + d.quantity * d.price;
-    $("lines").append(row);
-  }
-  $("total").textContent = "₹" + c.total;
-  $("eta").textContent = c.items.length
-    ? c.eta_minutes +
-      " min · " +
-      (p.address || p.city) +
-      (c.over_budget ? " · Over budget" : "")
-    : "";
+  renderCart(c, p);
   $("status").textContent = o
     ? o.status.replaceAll("_", " ") + " · ₹" + o.total
     : "No orders yet";

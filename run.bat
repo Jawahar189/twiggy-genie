@@ -1,19 +1,24 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
-set "PORT=3000"
-set "BASE=http://127.0.0.1:%PORT%"
+if not defined PORT set "PORT=3000"
+set "PYTHONUTF8=1"
+set "PY=.venv\Scripts\python.exe"
 set "interactive="
 if "%~1"=="" set "interactive=yes"
 
 where node.exe >nul 2>&1 || goto neednode
 where npm.cmd >nul 2>&1 || goto neednode
 node -e "process.exit(Number(process.versions.node.split('.')[0])>=24?0:1)" || goto neednode
-if not exist "server.mjs" goto missing
+if not exist "backend\app\main.py" goto missing
 if not exist "package-lock.json" goto missing
 if /i "%~1"=="install" goto install
+if not exist "%PY%" goto bootstrap
+"%PY%" -m scripts.verify_install >nul 2>&1
+if errorlevel 1 goto bootstrap
 call npm.cmd ls --depth=0 --include=dev >nul 2>&1
 if not errorlevel 1 goto ready
+:bootstrap
 echo Installing the project dependencies...
 call :setup
 if errorlevel 1 goto failed
@@ -53,6 +58,7 @@ if errorlevel 1 goto launch
 goto done
 
 :launch
+call :selectport
 echo Web app: %BASE%
 echo MCP endpoint: %BASE%/mcp
 echo Sign up with Bengaluru, veg and a budget of 1200.
@@ -65,7 +71,8 @@ goto result
 
 :serve
 echo Keep this window open while using Genie. Press Ctrl+C to stop this server.
-node --input-type=module -e "import {listener} from './server.mjs';import {execFile} from 'node:child_process';const open=()=>execFile('explorer.exe',[process.env.BASE]);if(listener.listening)open();else listener.once('listening',open);listener.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Port 3000 is busy. Close the other server and retry.':e.message);process.exitCode=1})"
+set "OPEN_BROWSER=1"
+"%PY%" -m backend.app.main
 goto result
 
 :checks
@@ -106,10 +113,11 @@ goto result
 if not defined BROWSER_CHANNEL set "BROWSER_CHANNEL=msedge"
 if not exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set "BROWSER_CHANNEL=chrome"
 echo Headless browser: %BROWSER_CHANNEL%. Look for PLACED in the output.
-node browser.mjs
+call npm.cmd run browser
 exit /b %errorlevel%
 
 :token
+call :selectport
 call :online
 if errorlevel 1 (
   echo Start Genie with option 1 first. Open run.bat again and choose option 6.
@@ -120,8 +128,18 @@ echo Keep this test token private. It expires in 24 hours.
 node -e "fetch(process.env.BASE+'/api/eval/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({city:'Bengaluru',diet:'veg',allergens:['peanut'],budget:500})}).then(r=>r.json()).then(x=>{if(!x.token)throw Error('Token creation failed');console.log('Authorization: Bearer '+x.token)})"
 goto result
 
+:selectport
+set "BASE=http://127.0.0.1:%PORT%"
+if not "%PORT%"=="3000" exit /b 0
+node -e "fetch(process.env.BASE,{signal:AbortSignal.timeout(1500)}).then(r=>r.text()).then(html=>process.exit(!html.includes('/pages/app.js')?0:1)).catch(()=>process.exit(1))"
+if errorlevel 1 exit /b 0
+echo Port 3000 is occupied. Using port 3001 for FastAPI.
+set "PORT=3001"
+set "BASE=http://127.0.0.1:3001"
+exit /b 0
+
 :online
-node -e "fetch(process.env.BASE,{signal:AbortSignal.timeout(2000),redirect:'error'}).then(r=>r.text()).then(html=>process.exit(html.includes('Genie')&&html.includes('Twiggy')?0:1)).catch(()=>process.exit(1))"
+node -e "fetch(process.env.BASE,{signal:AbortSignal.timeout(2000),redirect:'error'}).then(r=>r.text()).then(html=>process.exit(html.includes('Genie')&&html.includes('/pages/app.js')?0:1)).catch(()=>process.exit(1))"
 exit /b %errorlevel%
 
 :install
@@ -129,6 +147,19 @@ call :setup
 goto result
 
 :setup
+if exist "%PY%" goto packages
+if exist "%LocalAppData%\Programs\Python\Python312\python.exe" (
+  "%LocalAppData%\Programs\Python\Python312\python.exe" -m venv .venv
+) else (
+  python -m venv .venv
+)
+if not exist "%PY%" (
+  echo Install Python 3.12 from https://python.org/ and reopen run.bat.
+  exit /b 1
+)
+:packages
+"%PY%" -m pip install -r backend\requirements.txt
+if errorlevel 1 exit /b 1
 call npm.cmd ci --include=dev --no-audit --no-fund
 exit /b %errorlevel%
 
@@ -137,7 +168,7 @@ echo Install Node.js 24.13 or newer with npm from https://nodejs.org/ and reopen
 goto failed
 
 :missing
-echo Keep run.bat in the Twiggy project folder beside server.mjs and package-lock.json.
+echo Keep run.bat in the project root beside package-lock.json.
 goto failed
 
 :result

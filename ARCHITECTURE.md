@@ -3,16 +3,16 @@
 ```text
 Browser ── POST /api/chat ── Genie planner ──┐
 Browser ←─ GET /api/events (SSE)           │
-MCP client ── POST /mcp ── SDK + Zod ──────┼── run(user, tool, args)
+MCP client ── POST /mcp ── Python SDK ──────┼── run(user, tool, args)
 REST client ── POST /api/:tool ────────────┘         │
                                             JSON catalogue + SQLite
 ```
 
 ## Trust boundaries
 
-Express resolves the bearer token to a user before any commerce operation. The evaluation endpoint creates a new identity every time. Login uses salted scrypt and timing-safe comparison. Session tokens contain 32 random bytes and only their SHA-256 digests are stored. The UI keeps a token in session storage. Sign-out clears local storage for that tab. Tokens expire in 24 hours.
+FastAPI resolves the bearer token to a user before any commerce operation. The evaluation endpoint creates a new identity every time. Login uses salted scrypt and timing-safe comparison. Session tokens contain 32 random bytes and only their SHA-256 digests are stored. The UI keeps a token in session storage. Sign-out clears session storage for that tab. Tokens expire in 24 hours.
 
-SQLite stores users, login data and sessions. Each user owns a JSON document containing their profile, cart, pending preview, conversational filters and order snapshots. A synchronous read, operation and optional write runs without an await in a single Node process. Throws discard changes. Run one replica. Multiple processes would need transactional locking or a version check. For scale, move orders and line items into indexed tables.
+SQLite stores the seeded catalogue, users, login data and sessions. The server indexes restaurants and dishes in memory after seeding. Each user owns a JSON document containing their profile, cart, pending preview, conversational filters and order snapshots. Each tool call or chat turn runs inside a SQLite BEGIN IMMEDIATE transaction. A process lock protects the shared connection. Errors roll back the operation. Streaming begins after commit so a slow browser does not hold a database lock. Run one replica with a persistent volume. For scale, move orders and line items into indexed tables.
 
 ## Checkout invariant
 

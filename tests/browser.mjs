@@ -1,5 +1,5 @@
 import { chromium } from "playwright-core";
-import { base, listener } from "./fixture.mjs";
+import { base } from "./fixture.mjs";
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "msedge",
   headless: true,
@@ -35,5 +35,4 @@ try {
   console.log(await page.innerText("#status"));
 } finally {
   await browser.close();
-  listener.close();
 }

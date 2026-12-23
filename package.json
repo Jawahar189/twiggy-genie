@@ -3,23 +3,22 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node --test test.mjs",
-    "eval": "node eval.mjs"
+    "start": "node scripts/python.mjs backend.app.main",
+    "test": "node scripts/python.mjs tests.run test",
+    "browser": "node scripts/python.mjs tests.run browser",
+    "eval": "node scripts/python.mjs evals.run_evals"
   },
   "keywords": [],
   "author": "",
   "type": "commonjs",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3",
-    "express": "^5.3.0",
-    "zod": "^4.6.7"
-  },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "playwright-core": "^1.66.1",
-    "prettier": "^3.10.3"
-  }
+    "prettier": "^3.10.3",
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "workspaces": [
+    "frontend"
+  ]
 }
