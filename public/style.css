@@ -1,0 +1,196 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f5ed;
+  color: #143d31;
+  font: 16px/1.5 system-ui;
+}
+header,
+section,
+.row,
+#compose {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header {
+  padding: 18px 6%;
+  border-bottom: 1px solid #1232;
+}
+header b {
+  font: bold 32px Georgia;
+  letter-spacing: -2px;
+  margin-right: auto;
+}
+header span,
+label,
+button {
+  font-size: 14px;
+}
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 4vw;
+}
+section {
+  justify-content: space-between;
+  gap: 4vw;
+}
+article {
+  flex: 1;
+  min-width: 0;
+}
+small,
+h1 span,
+output {
+  color: #b83913;
+}
+small {
+  font: bold 13px monospace;
+  letter-spacing: 2px;
+}
+h1 {
+  font: normal clamp(56px, 7vw, 100px)/0.98 Georgia;
+  letter-spacing: -4px;
+  margin: 28px 0;
+}
+h2 {
+  font: normal 32px Georgia;
+  margin: 12px 0 20px;
+}
+.plate {
+  background: #ffcf67;
+  border-radius: 50%;
+  font-size: 128px;
+  width: 225px;
+  text-align: center;
+  margin: 30px auto;
+  transform: rotate(-10deg);
+}
+#account,
+aside,
+#conversation {
+  padding: clamp(18px, 3vw, 36px);
+  background: white;
+  border: 1px solid #1232;
+  border-radius: 26px;
+}
+#account,
+aside {
+  width: 42%;
+}
+aside {
+  width: 32%;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+label {
+  display: block;
+  flex: 1;
+  margin-bottom: 10px;
+}
+input:not([type="checkbox"]),
+select,
+button {
+  background: #f8f8f4;
+  padding: 12px;
+  border: 1px solid #1233;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+button {
+  width: auto;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #c33e12;
+}
+.primary {
+  color: white;
+  background: #154d3d;
+  font-weight: bold;
+}
+#account button {
+  width: 100%;
+  margin: 4px 0;
+}
+#mode {
+  background: white;
+  border: 0;
+}
+#desk {
+  align-items: flex-start;
+  gap: 20px;
+}
+#feed {
+  height: 46vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#feed p {
+  padding: 14px 18px;
+  border-radius: 17px;
+  background: #f6f4ec;
+  width: fit-content;
+  max-width: 90%;
+  white-space: pre-line;
+}
+#feed .you {
+  background: #164e40;
+  color: white;
+  margin-left: auto;
+}
+#feed .trace {
+  font: 12px monospace;
+  color: #56746a;
+  background: none;
+  padding: 1px;
+  margin: 7px;
+}
+#ideas button {
+  padding: 7px;
+  font-size: 12px;
+  margin: 3px;
+}
+#compose {
+  margin: 12px 0;
+  gap: 5px;
+}
+hr {
+  border: 1px solid #1231;
+  margin: 22px 0;
+}
+#status {
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  section {
+    display: block;
+  }
+  aside,
+  #account {
+    width: 100%;
+    margin-top: 16px;
+  }
+  .plate {
+    display: none;
+  }
+  header span {
+    font-size: 12px;
+  }
+  #feed {
+    height: 38vh;
+  }
+}

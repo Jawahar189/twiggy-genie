@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Genie · Twiggy</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <b>✳ twiggy</b><span id="who">Food delivery &nbsp; / &nbsp; Six cities</span
+    ><button hidden id="out">Sign out</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <article>
+        <small>TWIGGY &nbsp; / &nbsp; GENIE</small>
+        <h1>What's on<br />your mind<span>?</span></h1>
+        <p>
+          Tell Genie what you're craving. Check the cart before you say yes.
+        </p>
+        <div class="plate" aria-hidden="true">🍜</div>
+      </article>
+      <form id="account">
+        <h2>Create your profile</h2>
+        <label
+          >Email<input required type="email" name="email" autocomplete="email"
+        /></label>
+        <label
+          >Password<input
+            required
+            type="password"
+            minlength="8"
+            placeholder="8+ characters"
+            name="password"
+        /></label>
+        <fieldset id="info">
+          <div class="row">
+            <label
+              >City<select name="city">
+                <option>Bengaluru</option>
+                <option>Chennai</option>
+                <option>Delhi</option>
+                <option>Hyderabad</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+              </select></label
+            >
+            <label
+              >Diet<select name="diet">
+                <option>veg</option>
+                <option>jain</option>
+                <option>eggetarian</option>
+                <option>nonveg</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Delivery address<input name="address" required maxlength="120"
+          /></label>
+          <div class="row">
+            <label
+              >Latitude<input
+                type="number"
+                step="any"
+                name="lat"
+                placeholder="City centre" /></label
+            ><label
+              >Longitude<input
+                type="number"
+                step="any"
+                name="lng"
+                placeholder="City centre"
+            /></label>
+          </div>
+          <label
+            >Allergens, separated by commas<input
+              name="allergens"
+              placeholder="Peanut, dairy, gluten"
+          /></label>
+          <label
+            >Usual budget (₹)<input
+              type="number"
+              min="1"
+              name="budget"
+              value="500"
+              required
+          /></label>
+        </fieldset>
+        <button class="primary">Continue →</button
+        ><button type="button" id="mode">Already registered? Sign in</button
+        ><output></output>
+      </form>
+    </section>
+    <section hidden id="desk">
+      <article id="conversation">
+        <h2>Genie <small>✦</small></h2>
+        <div id="feed" aria-live="polite"></div>
+        <div id="ideas">
+          <button>Spicy under ₹300</button><button>Make it two</button
+          ><button>Less spicy</button><button>My usual</button>
+        </div>
+        <form id="compose">
+          <input
+            name="message"
+            required
+            maxlength="500"
+            placeholder="Ask Genie for a dish…"
+            aria-label="Message"
+          /><button type="button" id="mic" title="Voice input">Mic</button
+          ><button class="primary">Send ↑</button>
+        </form>
+        <label><input type="checkbox" id="voice" /> Read replies aloud</label>
+      </article>
+      <aside>
+        <small>YOUR ORDER</small>
+        <h2>Live cart</h2>
+        <div id="lines"></div>
+        <h2 id="total"></h2>
+        <p id="eta"></p>
+        <button id="review">Review cart</button
+        ><button id="clear">Clear</button>
+        <hr />
+        <small>LATEST ORDER</small>
+        <p id="status"></p>
+        <button hidden id="cancel">Cancel order</button>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>
